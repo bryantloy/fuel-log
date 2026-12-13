@@ -553,7 +553,7 @@ const SUPABASE_ANON_KEY = "sb_publishable_uumukcSzMzJj5mbzR_8qlA_60UhfLEN";
 
 let sb = null;
 if(window.supabase && SUPABASE_URL && !SUPABASE_URL.includes("YOUR_PROJECT_REF")){
-  sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+  sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, { auth: { storageKey: "fuellog_supabase_auth_v1", persistSession: true, autoRefreshToken: false, detectSessionInUrl: false } });
 }
 
 /* ═══════════ OFFLINE FALLBACK DB ═══════════ */
